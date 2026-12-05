@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendario de Adviento para Maddy <3</title>
+  
+  <!-- Tailwind CSS para estilos sencillos y ordenados -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Fuente limpia y legible -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #090d0b;
+      color: #f3f4f6;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Estilo sencillo para los vales con amarillo y rojo navideño */
+    .vale-box {
+      background-color: #132a1e;
+      border: 2px dashed #facc15;
+      box-shadow: 0 0 15px rgba(250, 204, 21, 0.12);
+    }
+
+    /* Marco simple tipo foto */
+    .marco-foto {
+      background-color: #ffffff;
+      color: #111827;
+      padding: 10px 10px 18px 10px;
+      border-radius: 12px;
+      border: 2px solid #facc15;
+    }
+
+    /* Borde superior festivo sutil */
+    .borde-navidad {
+      background: linear-gradient(90deg, #dc2626 0%, #facc15 50%, #16a34a 100%);
+      height: 4px;
+      width: 100%;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Línea navideña roja, amarilla y verde arriba del todo -->
+  <div class="borde-navidad"></div>
+
+  <!-- Barra superior sencilla con negro, verde, amarillo destacado y toques rojos -->
+  <header class="w-full border-b-2 border-[#facc15]/40 bg-[#0d1512]">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2 text-[#facc15] font-semibold">
+        <span>🎅🎄</span>
+        <span id="fechaActualTexto">Cargando fecha...</span>
+      </div>
+      <div class="bg-[#dc2626]/20 border border-[#facc15] text-[#fde047] px-3 py-1 rounded-full font-semibold shadow-sm">
+        <span id="contadorProgreso">0 de 8 abiertos &lt;3</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido Principal -->
+  <main class="flex-grow max-w-5xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-10">
+    
+    <!-- Cabecera y Dedicatoria con más presencia de amarillo y detalles rojos -->
+    <section class="text-center max-w-2xl mx-auto mb-7 sm:mb-9 bg-[#0e1914] border-2 border-[#facc15]/70 rounded-2xl p-5 sm:p-8 shadow-lg relative overflow-hidden">
+      <div class="flex justify-center items-center gap-2 text-2xl sm:text-3xl mb-2">
+        <span>🎄</span><span>💛</span><span>❤️</span><span>💚</span>
+      </div>
+      <h1 class="text-xl sm:text-3xl md:text-4xl font-bold text-[#facc15] mb-3 sm:mb-4 leading-tight">
+        Calendario de Adviento para Maddy
+      </h1>
+      <div class="w-20 h-1 bg-[#dc2626] mx-auto rounded-full mb-4"></div>
+      <p class="text-xs sm:text-base text-[#f3f4f6] leading-relaxed">
+        Para el amor de mi vida, <strong class="text-[#facc15]">My love</strong>, <strong class="text-[#4ade80]">Maddy</strong>, he hecho este calendario de adviento para ti, quería hacer esto por ti y mandarte cada cosa especial por ti mi vida, aunque no pueda estar allí presencialmente poder darte esto como muestra del amor que siento por ti mi vida y que lo tengas como recuerdo esto que hice por ti mi vida &lt;33
+      </p>
+    </section>
+
+    <!-- Cuadrícula totalmente responsive (2 cols móvil, 3 tablet, 4 escritorio) -->
+    <section class="max-w-4xl mx-auto">
+      <div id="gridCalendario" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-4">
+        <!-- Se llena automáticamente con JavaScript -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de página simple -->
+  <footer class="border-t-2 border-[#dc2626]/50 bg-[#0d1512] py-5 px-4 text-center text-xs text-[#d1d5db]">
+    <p class="text-[#facc15] font-semibold mb-1">Hecho con todo mi amor para ti, My love &lt;33 ❤️</p>
+    <p>Siempre activo 24/7 para cuando quieras entrar a leerlo.</p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- VENTANA 1: CONTENIDO DEL DÍA                              -->
+  <!-- ========================================================= -->
+  <div id="modalDia" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/85 overflow-y-auto">
+    <div class="w-full max-w-lg bg-[#0d1512] border-2 border-[#facc15] rounded-2xl overflow-hidden my-auto shadow-2xl">
+      
+      <!-- Parte de arriba de la ventana -->
+      <div class="bg-[#122b20] border-b-2 border-[#dc2626]/60 px-4 sm:px-5 py-3.5 sm:py-4 flex items-start justify-between gap-3">
+        <div>
+          <span id="modalEtiquetaDia" class="inline-block text-[11px] sm:text-xs font-bold bg-[#dc2626] text-white px-2.5 py-0.5 rounded-full mb-1">Día 1 de Diciembre</span>
+          <h2 id="modalTitulo" class="text-lg sm:text-2xl font-bold text-[#facc15] mt-0.5 leading-snug">
+            Título del día
+          </h2>
+        </div>
+        <button onclick="cerrarModalDia()" class="w-9 h-9 rounded-xl bg-[#facc15] text-[#090d0b] hover:bg-[#fde047] font-bold flex items-center justify-center shrink-0 text-base">
+          ✕
+        </button>
+      </div>
+
+      <!-- Cuerpo de la carta -->
+      <div class="p-4 sm:p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+        
+        <!-- Espacio para foto -->
+        <div id="seccionFoto" class="hidden">
+          <div class="marco-foto max-w-[260px] sm:max-w-xs mx-auto">
+            <div class="aspect-[4/5] w-full bg-[#1f2937] rounded-lg overflow-hidden flex items-center justify-center">
+              <img id="imagenDia" src="" alt="Foto para Maddy" class="w-full h-full object-cover hidden" />
+              <div id="placeholderFoto" class="p-4 text-center text-white">
+                <p class="text-2xl mb-1">📸</p>
+                <p class="font-semibold text-sm text-[#facc15] mb-1">Aquí va tu foto</p>
+                <p id="rutaFotoTexto" class="text-xs text-gray-300 mb-3">
+                  Guarda la foto en <code>multimedia/foto-dia-9.jpg</code>
+                </p>
+                <label class="cursor-pointer inline-block bg-[#facc15] text-[#0a0f0d] text-xs font-semibold px-3 py-2 rounded-lg hover:bg-[#fde047]">
+                  Elegir foto de mi dispositivo
+                  <input type="file" accept="image/*" class="hidden" onchange="previsualizarFotoLocal(event)" />
+                </label>
+              </div>
+            </div>
+            <p id="pieFoto" class="text-center text-xs sm:text-sm font-medium text-gray-800 mt-2.5">
+              Para ti mi vida &lt;3
+            </p>
+          </div>
+        </div>
+
+        <!-- Párrafos de la carta -->
+        <div id="modalTexto" class="text-sm sm:text-base text-[#f3f4f6] leading-relaxed space-y-3">
+        </div>
+
+        <!-- Enlaces a canciones -->
+        <div id="seccionMusica" class="hidden bg-[#132a1e] border-2 border-[#facc15]/60 rounded-xl p-3.5 sm:p-4">
+          <p class="text-xs text-[#facc15] font-bold mb-1">🎵 Canción para ti ❤️</p>
+          <p id="tituloCancion" class="font-bold text-base text-white">Nombre canción</p>
+          <p id="artistaCancion" class="text-xs text-gray-300 mb-3">Artista</p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <a id="linkSpotify" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-3 rounded-lg bg-[#22c55e] hover:bg-[#16a34a] text-[#090d0b] font-bold text-xs sm:text-sm">
+              Abrir en Spotify
+            </a>
+            <a id="linkYoutube" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-3 rounded-lg bg-[#dc2626] hover:bg-[#ef4444] text-white font-bold text-xs sm:text-sm">
+              Abrir en YouTube
+            </a>
+          </div>
+        </div>
+
+        <!-- Recuadro de poema o frase especial -->
+        <div id="seccionFrase" class="hidden bg-[#121a16] border-2 border-[#facc15]/50 rounded-xl p-4 text-center">
+          <p id="textoFrase" class="text-sm sm:text-base text-[#fef08a] whitespace-pre-line leading-relaxed">
+          </p>
+          <p id="autorFrase" class="text-xs text-[#f87171] font-semibold mt-2.5">
+          </p>
+        </div>
+
+        <!-- Vale canjeable -->
+        <div id="seccionVale" class="hidden vale-box rounded-xl p-4 text-center">
+          <span class="inline-block text-[11px] font-bold bg-[#dc2626] text-white px-2.5 py-0.5 rounded-full mb-1.5">
+            Vale navideño para My love &lt;3
+          </span>
+          <h3 id="tituloVale" class="font-bold text-base sm:text-lg text-[#facc15] mb-1">
+            Título del vale
+          </h3>
+          <p id="subtituloVale" class="text-xs text-gray-200 mb-3">
+            Lo puedes usar cuando tú quieras.
+          </p>
+          <button id="botonCanjearVale" onclick="canjearValeActual()" class="w-full py-2.5 px-4 rounded-lg font-bold text-sm">
+          </button>
+        </div>
+
+        <!-- Botón de cerrar -->
+        <div class="pt-2 text-center">
+          <button onclick="cerrarModalDia()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-[#facc15] hover:bg-[#fde047] text-[#090d0b] text-sm font-bold">
+            Cerrar &lt;3
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- VENTANA 2: AVISO CUANDO AÚN NO ES EL DÍA (ESPERA)         -->
+  <!-- ========================================================= -->
+  <div id="modalBloqueado" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/85">
+    <div class="w-full max-w-md bg-[#0d1512] border-2 border-[#dc2626] rounded-2xl p-5 sm:p-6 text-center shadow-2xl">
+      <div class="text-3xl mb-2">🎅🔒</div>
+      <h3 id="tituloBloqueado" class="text-lg sm:text-xl font-bold text-[#facc15] mb-2">
+        Todavía no toca abrir este día
+      </h3>
+      <p id="textoBloqueado" class="text-sm sm:text-base text-[#e5e7eb] leading-relaxed mb-4">
+        Tienes que esperar un poco más para poder abrir esta sorpresa &lt;3
+      </p>
+
+      <div class="bg-[#132a1e] border-2 border-[#facc15]/60 rounded-xl p-3 mb-5">
+        <p class="text-xs text-gray-300 mb-1">Tiempo que falta:</p>
+        <p id="tiempoRestanteTexto" class="text-base sm:text-lg font-bold text-[#facc15]">
+          Calculando...
+        </p>
+      </div>
+
+      <button onclick="cerrarModalBloqueado()" class="w-full py-3 px-4 rounded-xl bg-[#facc15] hover:bg-[#fde047] text-[#090d0b] font-bold text-xs sm:text-sm">
+        Está bien, esperaré (soy una impaciente)
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- CONTENIDO DE LOS DÍAS (AQUÍ VAS AÑADIENDO MÁS DÍAS)       -->
+  <!-- ========================================================= -->
+  <script>
+    const DIAS = [
+      {
+        day: 1,
+        title: 'En este y en todos los universos <33',
+        paragraphs: [
+          'Feliz 1 de diciembre, My love <3 Arrancamos el último mes del año celebrando 8 meses desde que nos conocimos y 2 meses ya saliendo juntos <33 Solo quería empezar este calendario recordándote que te amo, y que te amaría exactamente igual en este y en todos los universos posibles <3'
+        ]
+      },
+      {
+        day: 2,
+        title: 'Contigo en este día tan duro :(',
+        paragraphs: [
+          'My love, sé que hoy ha sido un día muy triste y duro para ti :( Siento muchísimo lo de tu papá y te mando todo mi cariño, mi fuerza y el abrazo más grande del mundo en este momento :( No tienes que fingir estar bien ni cargar con todo sola; aquí estoy yo para apoyarte y acompañarte siempre <3 Y aunque hoy todo pese mucho, quiero dejar aquí una pequeña promesa: aguanta un poquito, porque a mitad de mes, el día 15, te espera algo muy bonito pensado solo para ti <33'
+        ]
+      },
+      {
+        day: 3,
+        title: 'Siempre a tu lado <3',
+        paragraphs: [
+          'Hoy no hacen falta muchas palabras, solo quería dejarte este pequeño mensaje para acompañarte en tu día y recordarte que estoy contigo en cada paso, pase lo que pase <3 Siempre a tu lado, Maddy <33'
+        ]
+      },
+      {
+        day: 4,
+        title: 'Una canción para ti <3',
+        music: {
+          title: 'I Wanna Be Yours',
+          artist: 'Arctic Monkeys',
+          spotifyUrl: 'https://open.spotify.com/search/I%20Wanna%20Be%20Yours%20Arctic%20Monkeys',
+          youtubeUrl: 'https://www.youtube.com/results?search_query=I+Wanna+Be+Yours+Arctic+Monkeys'
+        },
+        paragraphs: [
+          'Hoy te dejo esta canción porque cada letra dice exactamente lo que siento por ti <3 Ponte los auriculares un momento y recuérdalo: solo quiero ser tuyo <33'
+        ]
+      },
+      {
+        day: 5,
+        title: 'Si nuestra historia fuera un anime <33',
+        paragraphs: [
+          'Si nuestra historia fuera uno de tus animes de romance favoritos, tú serías esa escena que nunca me cansaría de repetir <3 Me encanta tu forma de ser, tu ternura y cada pequeño detalle que te hace única, Maddy <33 Te quiero muchísimo <3'
+        ]
+      },
+      {
+        day: 6,
+        title: 'Nuestro futuro juntos <33',
+        paragraphs: [
+          'Solo quería decirte hoy que cada sueño que tengo contigo es una cosa más que me hace creer que nuestro futuro será real <3 Y de verdad quiero cumplirlo todo a tu lado, mi vida <33'
+        ]
+      },
+      {
+        day: 7,
+        title: 'Otra canción para ti <3',
+        music: {
+          title: 'Apocalypse',
+          artist: 'Cigarettes After Sex',
+          spotifyUrl: 'https://open.spotify.com/search/Apocalypse%20Cigarettes%20After%20Sex',
+          youtubeUrl: 'https://www.youtube.com/results?search_query=Apocalypse+Cigarettes+After+Sex'
+        },
+        paragraphs: [
+          'Esta canción me recuerda muchísimo a ti y a la paz que me das cuando estamos juntos <3 Escúchala tranquila cuando tengas un ratito hoy, My love <33'
+        ]
+      },
+      {
+        day: 8,
+        title: 'Un poema para ti Maddy <33',
+        paragraphs: [
+          'Hoy quería dejarte un poema muy bonito que me hizo pensar en ti <33',
+          'Te quiero mucho, Maddy <3'
+        ],
+        quote: {
+          text: '“Me gustas cuando callas porque estás como ausente,\ny me oyes desde lejos, y mi voz no te toca.\nParece que los ojos se te hubieran volado\ny parece que un beso te cerrara la boca.\n\nComo todas las cosas están llenas de mi alma\nemerges de las cosas, llena del alma mía.”',
+          author: 'Pablo Neruda (Poema XV)'
+        }
+      }
+
+      // =========================================================
+      // PARA AÑADIR EL DÍA 9, DÍA 10, ETC. EN GITHUB:
+      // Pon una coma después de la llave anterior "}" y pega un bloque así:
+      //
+      // ,{
+      //   day: 9,
+      //   title: 'Título del día 9 <3',
+      //   paragraphs: [
+      //     'Primer párrafo de tu carta <3',
+      //     'Segundo párrafo opcional <33'
+      //   ]
+      //   // Opcional si quieres añadir foto:
+      //   // ,photo: { src: 'multimedia/foto-dia-9.jpg', caption: 'Texto debajo de la foto <3' }
+      //   // Opcional si quieres añadir canción:
+      //   // ,music: { title: 'Canción', artist: 'Artista', spotifyUrl: 'https://...', youtubeUrl: 'https://...' }
+      // }
+      // =========================================================
+    ];
+
+    // =========================================================
+    // LÓGICA DEL CALENDARIO (SOLO FECHA REAL DE DICIEMBRE)
+    // =========================================================
+    const KEY_ABIERTOS = 'maddy_dias_abiertos_v4';
+    const KEY_VALES = 'maddy_vales_canjeados_v4';
+
+    let diasAbiertos = JSON.parse(localStorage.getItem(KEY_ABIERTOS) || '[]');
+    let valesCanjeados = JSON.parse(localStorage.getItem(KEY_VALES) || '[]');
+    let diaActualModal = null;
+
+    function obtenerDiaMaximoDesbloqueado() {
+      const hoy = new Date();
+      const mes = hoy.getMonth(); // 11 es diciembre
+      const dia = hoy.getDate();
+
+      if (mes === 11) {
+        return Math.min(DIAS.length, Math.max(1, dia));
+      } else if (mes < 11) {
+        return 0;
+      } else {
+        return DIAS.length;
+      }
+    }
+
+    function actualizarTextoFecha() {
+      const hoy = new Date();
+      const mes = hoy.getMonth();
+      const dia = hoy.getDate();
+      const el = document.getElementById('fechaActualTexto');
+      if (mes === 11) {
+        el.textContent = `Hoy es ${dia} de diciembre`;
+      } else {
+        el.textContent = `Calendario de Diciembre`;
+      }
+    }
+
+    function dibujarCalendario() {
+      const grid = document.getElementById('gridCalendario');
+      const maxDia = obtenerDiaMaximoDesbloqueado();
+      const totalDias = DIAS.length;
+
+      // Filtramos por si acaso había algún día guardado mayor al total actual
+      diasAbiertos = diasAbiertos.filter(d => DIAS.some(item => item.day === d));
+
+      actualizarTextoFecha();
+      document.getElementById('contadorProgreso').textContent = `${diasAbiertos.length} de ${totalDias} abiertos <3`;
+
+      grid.innerHTML = '';
+
+      DIAS.forEach((item) => {
+        const desbloqueado = item.day <= maxDia;
+        const abierto = diasAbiertos.includes(item.day);
+        const esHoy = item.day === maxDia;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        let clases = 'rounded-xl p-3 sm:p-4 flex flex-col justify-between text-left min-h-[125px] sm:min-h-[150px] transition-colors ';
+
+        if (!desbloqueado) {
+          clases += 'bg-[#0e1613] border-2 border-[#1f3b2e] text-gray-400 hover:border-[#dc2626]/70';
+        } else if (abierto) {
+          clases += 'bg-[#132c20] border-2 border-[#facc15] text-white hover:bg-[#193829] shadow-md';
+        } else {
+          clases += 'bg-[#173627] border-2 border-[#facc15] hover:border-[#ef4444] text-white shadow-md';
+        }
+
+        btn.className = clases;
+
+        if (!desbloqueado) {
+          btn.innerHTML = `
+            <div class="flex items-center justify-between w-full">
+              <span class="text-xl sm:text-2xl font-bold text-[#facc15]/70">${item.day}</span>
+              <span class="text-xs sm:text-sm">🔒</span>
+            </div>
+            <div class="my-auto text-center">
+              <p class="text-xs text-gray-300 font-medium">${item.day} de dic</p>
+            </div>
+            <div class="text-[11px] text-[#f87171] border-t border-[#1f3b2e] pt-1.5">
+              Esperando...
+            </div>
+          `;
+        } else if (abierto) {
+          let etiqueta = '💌 Leer carta';
+          if (item.photo) etiqueta = '📸 Ver foto';
+          else if (item.music) etiqueta = '🎵 Escuchar canción';
+          else if (item.coupon) etiqueta = '🎟️ Ver vale';
+
+          btn.innerHTML = `
+            <div class="flex items-center justify-between w-full gap-1">
+              <span class="text-xl sm:text-2xl font-bold text-[#facc15]">${item.day}</span>
+              <span class="text-[10px] sm:text-[11px] bg-[#22c55e]/25 text-[#4ade80] font-semibold px-2 py-0.5 rounded-full">Abierto</span>
+            </div>
+            <div class="my-1.5 sm:my-2">
+              <p class="text-xs sm:text-sm font-semibold text-[#fef08a] line-clamp-2">${item.title}</p>
+            </div>
+            <div class="text-[11px] text-[#facc15] font-medium border-t border-[#facc15]/30 pt-1.5">
+              ${etiqueta}
+            </div>
+          `;
+        } else {
+          btn.innerHTML = `
+            <div class="flex items-center justify-between w-full gap-1">
+              <span class="text-2xl sm:text-3xl font-bold text-[#facc15]">${item.day}</span>
+              ${esHoy 
+                ? '<span class="text-[10px] font-bold bg-[#dc2626] text-white px-2 py-0.5 rounded-full">¡HOY! ❤️</span>' 
+                : '<span class="text-[10px] font-bold bg-[#facc15] text-[#090d0b] px-2 py-0.5 rounded-full">Abrir</span>'
+              }
+            </div>
+            <div class="my-auto text-center py-1">
+              <span class="text-xl sm:text-2xl">🎁</span>
+              <p class="text-[11px] sm:text-xs font-semibold text-[#fef08a] mt-1">Toca para abrir</p>
+            </div>
+            <div class="text-[11px] text-[#facc15] font-medium border-t border-[#facc15]/40 pt-1.5">
+              ${item.day} de diciembre &lt;3
+            </div>
+          `;
+        }
+
+        btn.onclick = () => {
+          if (!desbloqueado) {
+            abrirModalBloqueado(item.day);
+            return;
+          }
+          if (!diasAbiertos.includes(item.day)) {
+            diasAbiertos.push(item.day);
+            localStorage.setItem(KEY_ABIERTOS, JSON.stringify(diasAbiertos));
+            dibujarCalendario();
+          }
+          abrirModalDia(item);
+        };
+
+        grid.appendChild(btn);
+      });
+    }
+
+    // =========================================================
+    // ABRIR CARTA DEL DÍA
+    // =========================================================
+    function abrirModalDia(item) {
+      diaActualModal = item;
+
+      document.getElementById('modalEtiquetaDia').textContent = `Día ${item.day} de diciembre`;
+      document.getElementById('modalTitulo').textContent = item.title;
+
+      // Foto
+      const seccionFoto = document.getElementById('seccionFoto');
+      const img = document.getElementById('imagenDia');
+      const placeholder = document.getElementById('placeholderFoto');
+
+      if (item.photo) {
+        seccionFoto.classList.remove('hidden');
+        document.getElementById('pieFoto').textContent = item.photo.caption;
+        document.getElementById('rutaFotoTexto').innerHTML = `Guarda la foto en <code>${item.photo.src}</code>`;
+
+        img.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+
+        const fotoGuardada = sessionStorage.getItem(`foto_temp_${item.day}`);
+        if (fotoGuardada) {
+          img.src = fotoGuardada;
+          img.classList.remove('hidden');
+          placeholder.classList.add('hidden');
+        } else {
+          img.onload = () => {
+            img.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+          };
+          img.onerror = () => {
+            img.classList.add('hidden');
+            placeholder.classList.remove('hidden');
+          };
+          img.src = item.photo.src;
+        }
+      } else {
+        seccionFoto.classList.add('hidden');
+      }
+
+      // Texto de la carta
+      document.getElementById('modalTexto').innerHTML = item.paragraphs
+        .map(p => `<p>${p}</p>`)
+        .join('');
+
+      // Música
+      const seccionMusica = document.getElementById('seccionMusica');
+      if (item.music) {
+        seccionMusica.classList.remove('hidden');
+        document.getElementById('tituloCancion').textContent = item.music.title;
+        document.getElementById('artistaCancion').textContent = item.music.artist;
+        document.getElementById('linkSpotify').href = item.music.spotifyUrl;
+        document.getElementById('linkYoutube').href = item.music.youtubeUrl;
+      } else {
+        seccionMusica.classList.add('hidden');
+      }
+
+      // Frase / Poema
+      const seccionFrase = document.getElementById('seccionFrase');
+      if (item.quote) {
+        seccionFrase.classList.remove('hidden');
+        document.getElementById('textoFrase').textContent = item.quote.text;
+        document.getElementById('autorFrase').textContent = item.quote.author;
+      } else {
+        seccionFrase.classList.add('hidden');
+      }
+
+      // Vale
+      const seccionVale = document.getElementById('seccionVale');
+      if (item.coupon) {
+        seccionVale.classList.remove('hidden');
+        document.getElementById('tituloVale').textContent = item.coupon.title;
+        document.getElementById('subtituloVale').textContent = item.coupon.subtitle;
+        actualizarBotonVale(item.coupon.id);
+      } else {
+        seccionVale.classList.add('hidden');
+      }
+
+      const modal = document.getElementById('modalDia');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function previsualizarFotoLocal(event) {
+      const file = event.target.files[0];
+      if (!file || !diaActualModal) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        sessionStorage.setItem(`foto_temp_${diaActualModal.day}`, e.target.result);
+        const img = document.getElementById('imagenDia');
+        const placeholder = document.getElementById('placeholderFoto');
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function cerrarModalDia() {
+      const modal = document.getElementById('modalDia');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      diaActualModal = null;
+    }
+
+    function actualizarBotonVale(idVale) {
+      const btn = document.getElementById('botonCanjearVale');
+      const canjeado = valesCanjeados.includes(idVale);
+      if (canjeado) {
+        btn.className = 'w-full py-2.5 px-4 rounded-lg font-bold text-sm bg-[#22c55e] text-[#0a0f0d]';
+        btn.textContent = '✓ ¡Vale canjeado por My love! <3';
+      } else {
+        btn.className = 'w-full py-2.5 px-4 rounded-lg font-bold text-sm bg-[#facc15] hover:bg-[#fde047] text-[#0a0f0d]';
+        btn.textContent = 'Canjear este vale <3';
+      }
+    }
+
+    function canjearValeActual() {
+      if (!diaActualModal || !diaActualModal.coupon) return;
+      const id = diaActualModal.coupon.id;
+      if (!valesCanjeados.includes(id)) {
+        valesCanjeados.push(id);
+        localStorage.setItem(KEY_VALES, JSON.stringify(valesCanjeados));
+        actualizarBotonVale(id);
+      }
+    }
+
+    // =========================================================
+    // VENTANA DE ESPERA (DÍA BLOQUEADO)
+    // =========================================================
+    function abrirModalBloqueado(diaObjetivo) {
+      document.getElementById('tituloBloqueado').textContent = `Aún no es ${diaObjetivo} de diciembre`;
+      document.getElementById('textoBloqueado').textContent = `Tienes que esperar un poquito más para abrir este día mi vida, cada sorpresa tiene su momento <3`;
+
+      const ahora = new Date();
+      const fechaObjetivo = new Date(ahora.getFullYear(), 11, diaObjetivo, 0, 0, 0);
+      const diferenciaMs = fechaObjetivo - ahora;
+
+      let textoTiempo = '';
+      if (diferenciaMs > 0) {
+        const dias = Math.floor(diferenciaMs / (1000 * 60 * 60 * 24));
+        const horas = Math.floor((diferenciaMs / (1000 * 60 * 60)) % 24);
+        const minutos = Math.floor((diferenciaMs / (1000 * 60)) % 60);
+
+        if (dias > 0) {
+          textoTiempo = `${dias} ${dias === 1 ? 'día' : 'días'}, ${horas}h y ${minutos}m`;
+        } else {
+          textoTiempo = `${horas} horas y ${minutos} minutos`;
+        }
+      } else {
+        textoTiempo = `Disponible el ${diaObjetivo} de diciembre`;
+      }
+
+      document.getElementById('tiempoRestanteTexto').textContent = textoTiempo;
+
+      const modal = document.getElementById('modalBloqueado');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function cerrarModalBloqueado() {
+      const modal = document.getElementById('modalBloqueado');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Cerrar modales al hacer clic fuera
+    document.getElementById('modalDia').addEventListener('click', (e) => {
+      if (e.target.id === 'modalDia') cerrarModalDia();
+    });
+    document.getElementById('modalBloqueado').addEventListener('click', (e) => {
+      if (e.target.id === 'modalBloqueado') cerrarModalBloqueado();
+    });
+
+    // Iniciar página
+    window.addEventListener('DOMContentLoaded', dibujarCalendario);
+  </script>
+</body>
+</html>
