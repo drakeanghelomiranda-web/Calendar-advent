@@ -60,7 +60,7 @@
         <span id="fechaActualTexto">Cargando fecha...</span>
       </div>
       <div class="bg-[#dc2626]/20 border border-[#facc15] text-[#fde047] px-3 py-1 rounded-full font-semibold shadow-sm">
-        <span id="contadorProgreso">0 de 8 abiertos &lt;3</span>
+        <span id="contadorProgreso">0 de 12 abiertos &lt;3</span>
       </div>
     </div>
   </header>
@@ -297,241 +297,250 @@
           text: '“Me gustas cuando callas porque estás como ausente,\ny me oyes desde lejos, y mi voz no te toca.\nParece que los ojos se te hubieran volado\ny parece que un beso te cerrara la boca.\n\nComo todas las cosas están llenas de mi alma\nemerges de las cosas, llena del alma mía.”',
           author: 'Pablo Neruda (Poema XV)'
         }
+      },
+      {
+        day: 9,
+        title: 'Siempre voy a amarte, My love <33',
+        paragraphs: [
+          'My love, hoy solo quería dejar aquí esto para que nunca se te olvide <3',
+          'No importa en cuál mundo, en qué tiempo o donde esté, yo siempre voy a amarte <33'
+        ]
+      },
+      {
+        day: 10,
+        title: 'Lo dulce que es estar contigo <3',
+        music: {
+          title: 'Sweet',
+          artist: 'Cigarettes After Sex',
+          spotifyUrl: 'https://open.spotify.com/search/Sweet%20Cigarettes%20After%20Sex',
+          youtubeUrl: 'https://www.youtube.com/results?search_query=Sweet+Cigarettes+After+Sex'
+        },
+        paragraphs: [
+          'Hoy te dejo esta canción porque literalmente me recuerda a lo dulce y bonito que es tenerte en mi vida <3 Escúchala tranquila cuando puedas, My love <33'
+        ]
+      },
+      {
+        day: 11,
+        title: 'En todas mis vidas, solo tú <33',
+        paragraphs: [
+          'My love, hoy quería decirte algo que siento desde lo más profundo de mí <3',
+          'Cuando muera y reencarne siempre te buscaré y estaré para ti, todas las veces que reencarne, solo te elegiré a ti <33'
+        ]
+      },
+      {
+        day: 12,
+        title: 'Una canción suave para ti <3',
+        music: {
+          title: 'Sparks',
+          artist: 'Coldplay',
+          spotifyUrl: 'https://open.spotify.com/search/Sparks%20Coldplay',
+          youtubeUrl: 'https://www.youtube.com/results?search_query=Sparks+Coldplay'
+        },
+        paragraphs: [
+          'Esta canción es súper tranquila y cálida, como esos momentos contigo donde todo lo demás deja de importar <3 Te quiero muchísimo mi vida <33'
+        ]
       }
 
       // =========================================================
-      // PARA AÑADIR EL DÍA 9, DÍA 10, ETC. EN GITHUB:
+      // PARA AÑADIR EL DÍA 13, DÍA 14, ETC. EN GITHUB:
       // Pon una coma después de la llave anterior "}" y pega un bloque así:
       //
       // ,{
-      //   day: 9,
-      //   title: 'Título del día 9 <3',
-      //   paragraphs: [
-      //     'Primer párrafo de tu carta <3',
-      //     'Segundo párrafo opcional <33'
-      //   ]
-      //   // Opcional si quieres añadir foto:
-      //   // ,photo: { src: 'multimedia/foto-dia-9.jpg', caption: 'Texto debajo de la foto <3' }
-      //   // Opcional si quieres añadir canción:
-      //   // ,music: { title: 'Canción', artist: 'Artista', spotifyUrl: 'https://...', youtubeUrl: 'https://...' }
+      //   day: 13,
+      //   title: 'Título del día 13 <3',
+      //   paragraphs: ['Tu texto aquí <33']
       // }
       // =========================================================
     ];
 
     // =========================================================
-    // LÓGICA DEL CALENDARIO (SOLO FECHA REAL DE DICIEMBRE)
+    // LÓGICA DEL CALENDARIO
     // =========================================================
-    const KEY_ABIERTOS = 'maddy_dias_abiertos_v4';
-    const KEY_VALES = 'maddy_vales_canjeados_v4';
+    // MODO_EDICION = false -> Bloqueado por fecha real (listo para Maddy)
+    const MODO_EDICION = false;
 
-    let diasAbiertos = JSON.parse(localStorage.getItem(KEY_ABIERTOS) || '[]');
+    const KEY_ABIERTOS = 'maddy_adviento_abiertos_v2';
+    const KEY_VALES = 'maddy_adviento_vales_v2';
+
+    let abiertos = JSON.parse(localStorage.getItem(KEY_ABIERTOS) || '[]');
     let valesCanjeados = JSON.parse(localStorage.getItem(KEY_VALES) || '[]');
-    let diaActualModal = null;
+    let diaActualAbierto = null;
+    let intervaloContador = null;
 
     function obtenerDiaMaximoDesbloqueado() {
+      if (MODO_EDICION) return 31;
       const hoy = new Date();
-      const mes = hoy.getMonth(); // 11 es diciembre
+      const mes = hoy.getMonth(); // 11 es Diciembre
       const dia = hoy.getDate();
 
-      if (mes === 11) {
-        return Math.min(DIAS.length, Math.max(1, dia));
-      } else if (mes < 11) {
-        return 0;
-      } else {
-        return DIAS.length;
-      }
+      if (mes === 11) return dia;
+      if (mes < 11) return 2; // Si se abre antes de diciembre, deja hasta el 2 disponible
+      return 31;
     }
 
-    function actualizarTextoFecha() {
+    function actualizarCabecera() {
       const hoy = new Date();
-      const mes = hoy.getMonth();
-      const dia = hoy.getDate();
-      const el = document.getElementById('fechaActualTexto');
-      if (mes === 11) {
-        el.textContent = `Hoy es ${dia} de diciembre`;
-      } else {
-        el.textContent = `Calendario de Diciembre`;
-      }
+      const opciones = { day: 'numeric', month: 'long' };
+      const fechaFormateada = hoy.toLocaleDateString('es-ES', opciones);
+      document.getElementById('fechaActualTexto').textContent = `Hoy es ${fechaFormateada}`;
+      document.getElementById('contadorProgreso').textContent = `${abiertos.length} de ${DIAS.length} abiertos <3`;
     }
 
     function dibujarCalendario() {
       const grid = document.getElementById('gridCalendario');
-      const maxDia = obtenerDiaMaximoDesbloqueado();
-      const totalDias = DIAS.length;
-
-      // Filtramos por si acaso había algún día guardado mayor al total actual
-      diasAbiertos = diasAbiertos.filter(d => DIAS.some(item => item.day === d));
-
-      actualizarTextoFecha();
-      document.getElementById('contadorProgreso').textContent = `${diasAbiertos.length} de ${totalDias} abiertos <3`;
-
       grid.innerHTML = '';
+      const maxDia = obtenerDiaMaximoDesbloqueado();
+      const hoyDia = new Date().getMonth() === 11 ? new Date().getDate() : 2;
 
       DIAS.forEach((item) => {
         const desbloqueado = item.day <= maxDia;
-        const abierto = diasAbiertos.includes(item.day);
-        const esHoy = item.day === maxDia;
+        const yaAbierto = abiertos.includes(item.day);
+        const esHoy = item.day === hoyDia && desbloqueado;
 
         const btn = document.createElement('button');
         btn.type = 'button';
+        btn.onclick = () => pulsarDia(item.day);
 
-        let clases = 'rounded-xl p-3 sm:p-4 flex flex-col justify-between text-left min-h-[125px] sm:min-h-[150px] transition-colors ';
-
-        if (!desbloqueado) {
-          clases += 'bg-[#0e1613] border-2 border-[#1f3b2e] text-gray-400 hover:border-[#dc2626]/70';
-        } else if (abierto) {
-          clases += 'bg-[#132c20] border-2 border-[#facc15] text-white hover:bg-[#193829] shadow-md';
+        let clasesTarjeta = 'relative rounded-2xl p-3 sm:p-4 text-left flex flex-col justify-between min-h-[115px] sm:min-h-[135px] border-2 transition-colors ';
+        if (desbloqueado) {
+          if (yaAbierto) {
+            clasesTarjeta += 'bg-[#12261c] border-[#facc15] hover:bg-[#163124]';
+          } else {
+            clasesTarjeta += 'bg-[#173626] border-[#facc15] hover:bg-[#1d422f] shadow-md';
+          }
         } else {
-          clases += 'bg-[#173627] border-2 border-[#facc15] hover:border-[#ef4444] text-white shadow-md';
+          clasesTarjeta += 'bg-[#0d1210] border-[#26332c] opacity-80 hover:border-[#dc2626]';
         }
 
-        btn.className = clases;
+        btn.className = clasesTarjeta;
 
-        if (!desbloqueado) {
-          btn.innerHTML = `
-            <div class="flex items-center justify-between w-full">
-              <span class="text-xl sm:text-2xl font-bold text-[#facc15]/70">${item.day}</span>
-              <span class="text-xs sm:text-sm">🔒</span>
-            </div>
-            <div class="my-auto text-center">
-              <p class="text-xs text-gray-300 font-medium">${item.day} de dic</p>
-            </div>
-            <div class="text-[11px] text-[#f87171] border-t border-[#1f3b2e] pt-1.5">
-              Esperando...
-            </div>
-          `;
-        } else if (abierto) {
-          let etiqueta = '💌 Leer carta';
-          if (item.photo) etiqueta = '📸 Ver foto';
-          else if (item.music) etiqueta = '🎵 Escuchar canción';
-          else if (item.coupon) etiqueta = '🎟️ Ver vale';
-
-          btn.innerHTML = `
-            <div class="flex items-center justify-between w-full gap-1">
-              <span class="text-xl sm:text-2xl font-bold text-[#facc15]">${item.day}</span>
-              <span class="text-[10px] sm:text-[11px] bg-[#22c55e]/25 text-[#4ade80] font-semibold px-2 py-0.5 rounded-full">Abierto</span>
-            </div>
-            <div class="my-1.5 sm:my-2">
-              <p class="text-xs sm:text-sm font-semibold text-[#fef08a] line-clamp-2">${item.title}</p>
-            </div>
-            <div class="text-[11px] text-[#facc15] font-medium border-t border-[#facc15]/30 pt-1.5">
-              ${etiqueta}
-            </div>
-          `;
+        let insignia = '';
+        if (esHoy) {
+          insignia = `<span class="text-[10px] sm:text-[11px] font-bold bg-[#dc2626] text-white px-2 py-0.5 rounded-full">¡HOY! ❤️</span>`;
+        } else if (yaAbierto) {
+          insignia = `<span class="text-[10px] sm:text-[11px] font-semibold bg-[#facc15]/20 text-[#facc15] border border-[#facc15]/50 px-2 py-0.5 rounded-full">Leído &lt;3</span>`;
+        } else if (desbloqueado) {
+          insignia = `<span class="text-[10px] sm:text-[11px] font-bold bg-[#facc15] text-[#090d0b] px-2 py-0.5 rounded-full">Abrir ✨</span>`;
         } else {
-          btn.innerHTML = `
-            <div class="flex items-center justify-between w-full gap-1">
-              <span class="text-2xl sm:text-3xl font-bold text-[#facc15]">${item.day}</span>
-              ${esHoy 
-                ? '<span class="text-[10px] font-bold bg-[#dc2626] text-white px-2 py-0.5 rounded-full">¡HOY! ❤️</span>' 
-                : '<span class="text-[10px] font-bold bg-[#facc15] text-[#090d0b] px-2 py-0.5 rounded-full">Abrir</span>'
-              }
-            </div>
-            <div class="my-auto text-center py-1">
-              <span class="text-xl sm:text-2xl">🎁</span>
-              <p class="text-[11px] sm:text-xs font-semibold text-[#fef08a] mt-1">Toca para abrir</p>
-            </div>
-            <div class="text-[11px] text-[#facc15] font-medium border-t border-[#facc15]/40 pt-1.5">
-              ${item.day} de diciembre &lt;3
-            </div>
-          `;
+          insignia = `<span class="text-xs">🔒</span>`;
         }
 
-        btn.onclick = () => {
-          if (!desbloqueado) {
-            abrirModalBloqueado(item.day);
-            return;
-          }
-          if (!diasAbiertos.includes(item.day)) {
-            diasAbiertos.push(item.day);
-            localStorage.setItem(KEY_ABIERTOS, JSON.stringify(diasAbiertos));
-            dibujarCalendario();
-          }
-          abrirModalDia(item);
-        };
+        let icono = '💌';
+        if (item.music) icono = '🎵';
+        else if (item.quote) icono = '📜';
+        else if (item.photo) icono = '📸';
+        else if (item.coupon) icono = '🎟️';
+
+        btn.innerHTML = `
+          <div class="flex items-center justify-between w-full mb-2">
+            <span class="text-xl sm:text-2xl font-bold ${desbloqueado ? 'text-[#facc15]' : 'text-gray-500'}">
+              ${item.day}
+            </span>
+            ${insignia}
+          </div>
+          <div>
+            <p class="text-[11px] sm:text-xs font-medium ${desbloqueado ? 'text-[#fde047]' : 'text-gray-500'}">
+              ${desbloqueado ? `${icono} Día ${item.day} dic` : 'Esperando...'}
+            </p>
+            <p class="text-xs sm:text-sm font-semibold mt-0.5 line-clamp-2 ${desbloqueado ? 'text-white' : 'text-gray-500'}">
+              ${desbloqueado ? item.title : 'Sorpresa guardada'}
+            </p>
+          </div>
+        `;
 
         grid.appendChild(btn);
       });
     }
 
-    // =========================================================
-    // ABRIR CARTA DEL DÍA
-    // =========================================================
-    function abrirModalDia(item) {
-      diaActualModal = item;
+    function pulsarDia(numeroDia) {
+      const maxDia = obtenerDiaMaximoDesbloqueado();
+      const datosDia = DIAS.find(d => d.day === numeroDia);
+      if (!datosDia) return;
 
-      document.getElementById('modalEtiquetaDia').textContent = `Día ${item.day} de diciembre`;
-      document.getElementById('modalTitulo').textContent = item.title;
+      if (numeroDia <= maxDia) {
+        abrirModalDia(datosDia);
+      } else {
+        abrirModalBloqueado(numeroDia);
+      }
+    }
 
-      // Foto
-      const seccionFoto = document.getElementById('seccionFoto');
-      const img = document.getElementById('imagenDia');
-      const placeholder = document.getElementById('placeholderFoto');
+    function abrirModalDia(datos) {
+      diaActualAbierto = datos.day;
 
-      if (item.photo) {
-        seccionFoto.classList.remove('hidden');
-        document.getElementById('pieFoto').textContent = item.photo.caption;
-        document.getElementById('rutaFotoTexto').innerHTML = `Guarda la foto en <code>${item.photo.src}</code>`;
+      if (!abiertos.includes(datos.day)) {
+        abiertos.push(datos.day);
+        localStorage.setItem(KEY_ABIERTOS, JSON.stringify(abiertos));
+        actualizarCabecera();
+        dibujarCalendario();
+      }
+
+      document.getElementById('modalEtiquetaDia').textContent = `Día ${datos.day} de Diciembre ❤️`;
+      document.getElementById('modalTitulo').textContent = datos.title;
+
+      // Texto de la carta
+      const contenedorTexto = document.getElementById('modalTexto');
+      contenedorTexto.innerHTML = '';
+      datos.paragraphs.forEach(parrafo => {
+        const p = document.createElement('p');
+        p.textContent = parrafo;
+        contenedorTexto.appendChild(p);
+      });
+
+      // Sección Foto
+      const secFoto = document.getElementById('seccionFoto');
+      if (datos.photo) {
+        secFoto.classList.remove('hidden');
+        const img = document.getElementById('imagenDia');
+        const placeholder = document.getElementById('placeholderFoto');
+        document.getElementById('rutaFotoTexto').innerHTML = `Guarda tu foto como <code>${datos.photo.src}</code>`;
+        document.getElementById('pieFoto').textContent = datos.photo.caption || 'Para ti mi vida <3';
 
         img.classList.add('hidden');
         placeholder.classList.remove('hidden');
-
-        const fotoGuardada = sessionStorage.getItem(`foto_temp_${item.day}`);
-        if (fotoGuardada) {
-          img.src = fotoGuardada;
+        img.onload = () => {
           img.classList.remove('hidden');
           placeholder.classList.add('hidden');
-        } else {
-          img.onload = () => {
-            img.classList.remove('hidden');
-            placeholder.classList.add('hidden');
-          };
-          img.onerror = () => {
-            img.classList.add('hidden');
-            placeholder.classList.remove('hidden');
-          };
-          img.src = item.photo.src;
-        }
+        };
+        img.onerror = () => {
+          img.classList.add('hidden');
+          placeholder.classList.remove('hidden');
+        };
+        img.src = datos.photo.src;
       } else {
-        seccionFoto.classList.add('hidden');
+        secFoto.classList.add('hidden');
       }
 
-      // Texto de la carta
-      document.getElementById('modalTexto').innerHTML = item.paragraphs
-        .map(p => `<p>${p}</p>`)
-        .join('');
-
-      // Música
-      const seccionMusica = document.getElementById('seccionMusica');
-      if (item.music) {
-        seccionMusica.classList.remove('hidden');
-        document.getElementById('tituloCancion').textContent = item.music.title;
-        document.getElementById('artistaCancion').textContent = item.music.artist;
-        document.getElementById('linkSpotify').href = item.music.spotifyUrl;
-        document.getElementById('linkYoutube').href = item.music.youtubeUrl;
+      // Sección Música
+      const secMusica = document.getElementById('seccionMusica');
+      if (datos.music) {
+        secMusica.classList.remove('hidden');
+        document.getElementById('tituloCancion').textContent = datos.music.title;
+        document.getElementById('artistaCancion').textContent = datos.music.artist;
+        document.getElementById('linkSpotify').href = datos.music.spotifyUrl;
+        document.getElementById('linkYoutube').href = datos.music.youtubeUrl;
       } else {
-        seccionMusica.classList.add('hidden');
+        secMusica.classList.add('hidden');
       }
 
-      // Frase / Poema
-      const seccionFrase = document.getElementById('seccionFrase');
-      if (item.quote) {
-        seccionFrase.classList.remove('hidden');
-        document.getElementById('textoFrase').textContent = item.quote.text;
-        document.getElementById('autorFrase').textContent = item.quote.author;
+      // Sección Poema / Frase
+      const secFrase = document.getElementById('seccionFrase');
+      if (datos.quote) {
+        secFrase.classList.remove('hidden');
+        document.getElementById('textoFrase').textContent = datos.quote.text;
+        document.getElementById('autorFrase').textContent = datos.quote.author || '';
       } else {
-        seccionFrase.classList.add('hidden');
+        secFrase.classList.add('hidden');
       }
 
-      // Vale
-      const seccionVale = document.getElementById('seccionVale');
-      if (item.coupon) {
-        seccionVale.classList.remove('hidden');
-        document.getElementById('tituloVale').textContent = item.coupon.title;
-        document.getElementById('subtituloVale').textContent = item.coupon.subtitle;
-        actualizarBotonVale(item.coupon.id);
+      // Sección Vale
+      const secVale = document.getElementById('seccionVale');
+      if (datos.coupon) {
+        secVale.classList.remove('hidden');
+        document.getElementById('tituloVale').textContent = datos.coupon.title;
+        document.getElementById('subtituloVale').textContent = datos.coupon.subtitle || 'Lo puedes usar cuando tú quieras.';
+        actualizarBotonVale(datos.day);
       } else {
-        seccionVale.classList.add('hidden');
+        secVale.classList.add('hidden');
       }
 
       const modal = document.getElementById('modalDia');
@@ -539,78 +548,70 @@
       modal.classList.add('flex');
     }
 
-    function previsualizarFotoLocal(event) {
-      const file = event.target.files[0];
-      if (!file || !diaActualModal) return;
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        sessionStorage.setItem(`foto_temp_${diaActualModal.day}`, e.target.result);
+    function previsualizarFotoLocal(evento) {
+      const archivo = evento.target.files[0];
+      if (!archivo) return;
+      const lector = new FileReader();
+      lector.onload = (e) => {
         const img = document.getElementById('imagenDia');
         const placeholder = document.getElementById('placeholderFoto');
         img.src = e.target.result;
         img.classList.remove('hidden');
         placeholder.classList.add('hidden');
       };
-      reader.readAsDataURL(file);
+      lector.readAsDataURL(archivo);
+    }
+
+    function actualizarBotonVale(numeroDia) {
+      const btn = document.getElementById('botonCanjearVale');
+      const canjeado = valesCanjeados.includes(numeroDia);
+      if (canjeado) {
+        btn.textContent = 'Vale guardado / canjeado <33';
+        btn.className = 'w-full py-2.5 px-4 rounded-lg font-bold text-sm bg-[#22c55e] text-[#090d0b]';
+      } else {
+        btn.textContent = 'Canjear este vale <3';
+        btn.className = 'w-full py-2.5 px-4 rounded-lg font-bold text-sm bg-[#facc15] hover:bg-[#fde047] text-[#090d0b]';
+      }
+    }
+
+    function canjearValeActual() {
+      if (!diaActualAbierto) return;
+      if (!valesCanjeados.includes(diaActualAbierto)) {
+        valesCanjeados.push(diaActualAbierto);
+        localStorage.setItem(KEY_VALES, JSON.stringify(valesCanjeados));
+      }
+      actualizarBotonVale(diaActualAbierto);
     }
 
     function cerrarModalDia() {
       const modal = document.getElementById('modalDia');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-      diaActualModal = null;
     }
 
-    function actualizarBotonVale(idVale) {
-      const btn = document.getElementById('botonCanjearVale');
-      const canjeado = valesCanjeados.includes(idVale);
-      if (canjeado) {
-        btn.className = 'w-full py-2.5 px-4 rounded-lg font-bold text-sm bg-[#22c55e] text-[#0a0f0d]';
-        btn.textContent = '✓ ¡Vale canjeado por My love! <3';
-      } else {
-        btn.className = 'w-full py-2.5 px-4 rounded-lg font-bold text-sm bg-[#facc15] hover:bg-[#fde047] text-[#0a0f0d]';
-        btn.textContent = 'Canjear este vale <3';
-      }
-    }
-
-    function canjearValeActual() {
-      if (!diaActualModal || !diaActualModal.coupon) return;
-      const id = diaActualModal.coupon.id;
-      if (!valesCanjeados.includes(id)) {
-        valesCanjeados.push(id);
-        localStorage.setItem(KEY_VALES, JSON.stringify(valesCanjeados));
-        actualizarBotonVale(id);
-      }
-    }
-
-    // =========================================================
-    // VENTANA DE ESPERA (DÍA BLOQUEADO)
-    // =========================================================
-    function abrirModalBloqueado(diaObjetivo) {
-      document.getElementById('tituloBloqueado').textContent = `Aún no es ${diaObjetivo} de diciembre`;
-      document.getElementById('textoBloqueado').textContent = `Tienes que esperar un poquito más para abrir este día mi vida, cada sorpresa tiene su momento <3`;
+    function abrirModalBloqueado(numeroDia) {
+      document.getElementById('tituloBloqueado').textContent = `Día ${numeroDia} de diciembre`;
+      document.getElementById('textoBloqueado').textContent = `Aún no es ${numeroDia} de diciembre, My love. Tienes que esperar un poquito más para abrir este día <3`;
 
       const ahora = new Date();
-      const fechaObjetivo = new Date(ahora.getFullYear(), 11, diaObjetivo, 0, 0, 0);
-      const diferenciaMs = fechaObjetivo - ahora;
+      const anioObjetivo = ahora.getMonth() === 11 && ahora.getDate() > numeroDia ? ahora.getFullYear() + 1 : ahora.getFullYear();
+      const fechaObjetivo = new Date(anioObjetivo, 11, numeroDia, 0, 0, 0);
 
-      let textoTiempo = '';
-      if (diferenciaMs > 0) {
-        const dias = Math.floor(diferenciaMs / (1000 * 60 * 60 * 24));
-        const horas = Math.floor((diferenciaMs / (1000 * 60 * 60)) % 24);
-        const minutos = Math.floor((diferenciaMs / (1000 * 60)) % 60);
-
-        if (dias > 0) {
-          textoTiempo = `${dias} ${dias === 1 ? 'día' : 'días'}, ${horas}h y ${minutos}m`;
-        } else {
-          textoTiempo = `${horas} horas y ${minutos} minutos`;
+      function actualizarCuentaAtras() {
+        const diff = fechaObjetivo - new Date();
+        if (diff <= 0) {
+          document.getElementById('tiempoRestanteTexto').textContent = '¡Ya casi está listo! <3';
+          return;
         }
-      } else {
-        textoTiempo = `Disponible el ${diaObjetivo} de diciembre`;
+        const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        document.getElementById('tiempoRestanteTexto').textContent = `${dias}d ${horas}h ${mins}m`;
       }
 
-      document.getElementById('tiempoRestanteTexto').textContent = textoTiempo;
+      actualizarCuentaAtras();
+      if (intervaloContador) clearInterval(intervaloContador);
+      intervaloContador = setInterval(actualizarCuentaAtras, 30000);
 
       const modal = document.getElementById('modalBloqueado');
       modal.classList.remove('hidden');
@@ -618,12 +619,13 @@
     }
 
     function cerrarModalBloqueado() {
+      if (intervaloContador) clearInterval(intervaloContador);
       const modal = document.getElementById('modalBloqueado');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
 
-    // Cerrar modales al hacer clic fuera
+    // Cerrar ventanas al hacer clic fuera
     document.getElementById('modalDia').addEventListener('click', (e) => {
       if (e.target.id === 'modalDia') cerrarModalDia();
     });
@@ -631,8 +633,11 @@
       if (e.target.id === 'modalBloqueado') cerrarModalBloqueado();
     });
 
-    // Iniciar página
-    window.addEventListener('DOMContentLoaded', dibujarCalendario);
+    // Arrancar al cargar la página
+    window.addEventListener('DOMContentLoaded', () => {
+      actualizarCabecera();
+      dibujarCalendario();
+    });
   </script>
 </body>
 </html>
