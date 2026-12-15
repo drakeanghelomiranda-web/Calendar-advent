@@ -142,6 +142,22 @@
           </div>
         </div>
 
+        <!-- Espacio para vídeo (Día 15) -->
+        <div id="seccionVideo" class="hidden">
+          <div class="bg-[#121a16] border-2 border-[#facc15] rounded-xl p-3 space-y-2">
+            <video id="reproductorVideoDia" controls playsinline class="w-full rounded-lg bg-black max-h-[60vh]">
+              <source id="fuenteVideoDia" src="" type="video/mp4" />
+              Tu navegador no soporta la reproducción de vídeo.
+            </video>
+            <p id="pieVideo" class="text-center text-xs sm:text-sm font-medium text-[#fef08a]">
+              Para ti mi vida &lt;33
+            </p>
+            <p id="rutaVideoTexto" class="text-center text-[11px] text-gray-400">
+              Archivo esperado: <code>multimedia/video-dia-15.mp4</code>
+            </p>
+          </div>
+        </div>
+
         <!-- Párrafos de la carta -->
         <div id="modalTexto" class="text-sm sm:text-base text-[#f3f4f6] leading-relaxed space-y-3">
         </div>
@@ -167,6 +183,62 @@
           </p>
           <p id="autorFrase" class="text-xs text-[#f87171] font-semibold mt-2.5">
           </p>
+        </div>
+
+        <!-- Sección especial Día 16: Elección única persistente (Foto o Audio) -->
+        <div id="seccionEleccion" class="hidden bg-[#132a1e] border-2 border-[#facc15] rounded-xl p-4 space-y-3">
+          <div id="eleccionBotones" class="space-y-2.5 text-center">
+            <p class="text-xs sm:text-sm font-bold text-[#facc15]">
+              ⚠️ Elige con cuidado, My love: solo podrás abrir una de las dos opciones y la otra se quedará cerrada para siempre &lt;3
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <button type="button" onclick="seleccionarOpcionDia(16, 'A')" class="py-3 px-4 rounded-xl bg-[#facc15] hover:bg-[#fde047] text-[#090d0b] font-bold text-sm transition-colors">
+                📸 Opción A: Una foto
+              </button>
+              <button type="button" onclick="seleccionarOpcionDia(16, 'B')" class="py-3 px-4 rounded-xl bg-[#dc2626] hover:bg-[#ef4444] text-white font-bold text-sm transition-colors">
+                🎙️ Opción B: Un audio
+              </button>
+            </div>
+          </div>
+
+          <!-- Resultado Opción A (Foto) -->
+          <div id="eleccionResultadoA" class="hidden space-y-2">
+            <p class="text-xs text-center font-semibold text-[#4ade80]">Elegiste la Opción A (Foto) &lt;33</p>
+            <div class="marco-foto max-w-[260px] sm:max-w-xs mx-auto">
+              <div class="aspect-[4/5] w-full bg-[#1f2937] rounded-lg overflow-hidden flex items-center justify-center">
+                <img id="imagenEleccion" src="" alt="Foto elegida por Maddy" class="w-full h-full object-cover hidden" />
+                <div id="placeholderFotoEleccion" class="p-4 text-center text-white">
+                  <p class="text-2xl mb-1">📸</p>
+                  <p class="font-semibold text-sm text-[#facc15] mb-1">Foto de la Opción A</p>
+                  <p class="text-xs text-gray-300 mb-3">
+                    Guarda tu foto como <code>multimedia/foto-dia-16.jpg</code>
+                  </p>
+                  <label class="cursor-pointer inline-block bg-[#facc15] text-[#0a0f0d] text-xs font-semibold px-3 py-2 rounded-lg hover:bg-[#fde047]">
+                    Probar foto desde mi dispositivo
+                    <input type="file" accept="image/*" class="hidden" onchange="previsualizarFotoEleccion(event)" />
+                  </label>
+                </div>
+              </div>
+              <p id="pieFotoEleccion" class="text-center text-xs sm:text-sm font-medium text-gray-800 mt-2.5">
+                Para ti mi vida &lt;33
+              </p>
+            </div>
+          </div>
+
+          <!-- Resultado Opción B (Audio) -->
+          <div id="eleccionResultadoB" class="hidden space-y-3 text-center">
+            <p class="text-xs font-semibold text-[#4ade80]">Elegiste la Opción B (Audio) &lt;33</p>
+            <div class="bg-[#0d1512] border border-[#facc15]/60 rounded-xl p-4 space-y-2">
+              <p class="text-sm font-bold text-[#facc15]">🎙️ Mensaje de voz para ti, My love</p>
+              <audio id="reproductorAudioEleccion" controls class="w-full mt-2">
+                <source id="fuenteAudioEleccion" src="" type="audio/mpeg" />
+                Tu navegador no soporta audio.
+              </audio>
+              <p class="text-[11px] text-gray-400">
+                Archivo esperado: <code>multimedia/audio-dia-16.mp3</code>
+              </p>
+            </div>
+          </div>
         </div>
 
         <!-- Vale canjeable -->
@@ -339,15 +411,66 @@
         paragraphs: [
           'Esta canción es súper tranquila y cálida, como esos momentos contigo donde todo lo demás deja de importar <3 Te quiero muchísimo mi vida <33'
         ]
+      },
+      {
+        day: 13,
+        title: 'Desde enero hasta hoy <33',
+        paragraphs: [
+          'Hoy me acordé de cuando empezamos a hablar en enero, cuando nos conocimos jugando, y de lo rápido que pasó el tiempo hasta convertirte en mi persona favorita <33 Gracias por dejarme entrar en tu vida y por estos meses tan bonitos juntos, te amo <3'
+        ]
+      },
+      {
+        day: 14,
+        title: 'Siempre para ti, mi dulce novia <3',
+        paragraphs: [
+          'Capaz no sea como Leon, tu personaje favorito de Resident Evil, pero yo siempre te daré todo el amor que necesites, abrazos, besos y mucho cariño <3 Estaré contigo en las buenas y en las malas, y siempre estaré para ti mi amor, mi dulce novia <33'
+        ]
+      },
+      {
+        day: 15,
+        title: 'La sorpresa prometida para ti <33',
+        video: {
+          src: 'multimedia/video-dia-15.mp4',
+          caption: 'Un vídeo especial para ti, mi bebé <33'
+        },
+        paragraphs: [
+          'Como te prometí a principio de mes, el día 15 te iba a dar algo especial <3 Aquí te dejo este vídeo hecho solo para ti, mi vida <33'
+        ]
+      },
+      {
+        day: 16,
+        title: 'Hoy te toca elegir a ti <3',
+        choice: {
+          photoSrc: 'multimedia/foto-dia-16.jpg',
+          photoCaption: 'Elegiste la foto sorpresa, mi vida <33',
+          audioSrc: 'multimedia/audio-dia-16.mp3'
+        },
+        paragraphs: [
+          'Hoy tengo dos sorpresas guardadas para ti, My love, pero solo puedes quedarte con una <3 Una es una foto y la otra es un audio mío. Piénsalo bien porque una vez elijas, la otra quedará cerrada para siempre <33'
+        ]
+      },
+      {
+        day: 17,
+        title: 'Algo muy especial se acerca <33',
+        paragraphs: [
+          'Hoy quería adelantarte un poquito que algo muy especial llegará cerca del día de Navidad, pensado solo para ti <3 Y también quería recordarte que haría absolutamente todo por darte siempre lo mejor, mi vida <33'
+        ]
+      },
+      {
+        day: 18,
+        title: 'Hasta el último segundo contigo <33',
+        paragraphs: [
+          'Aunque fuera el fin de los tiempos, yo estaría hasta el último segundo contigo para poder disfrutar todo el tiempo que nos quede juntos, My love <33'
+        ]
       }
 
       // =========================================================
-      // PARA AÑADIR EL DÍA 13, DÍA 14, ETC. EN GITHUB:
+      // PARA AÑADIR EL DÍA 19 EN ADELANTE EN GITHUB:
       // Pon una coma después de la llave anterior "}" y pega un bloque así:
       //
       // ,{
-      //   day: 13,
-      //   title: 'Título del día 13 <3',
+      //   day: 19,
+      //   title: 'Título del día 19 <3',
       //   paragraphs: ['Tu texto aquí <33']
       // }
       // =========================================================
@@ -356,14 +479,16 @@
     // =========================================================
     // LÓGICA DEL CALENDARIO
     // =========================================================
-    // MODO_EDICION = false -> Bloqueado por fecha real (listo para Maddy)
-    const MODO_EDICION = false;
+    // MODO_EDICION = true -> Permite abrir todos los días para revisar (se pondrá en false al exportar)
+    const MODO_EDICION = true;
 
     const KEY_ABIERTOS = 'maddy_adviento_abiertos_v2';
     const KEY_VALES = 'maddy_adviento_vales_v2';
+    const KEY_ELECCIONES = 'maddy_adviento_elecciones_v1';
 
     let abiertos = JSON.parse(localStorage.getItem(KEY_ABIERTOS) || '[]');
     let valesCanjeados = JSON.parse(localStorage.getItem(KEY_VALES) || '[]');
+    let eleccionesGuardadas = JSON.parse(localStorage.getItem(KEY_ELECCIONES) || '{}');
     let diaActualAbierto = null;
     let intervaloContador = null;
 
@@ -429,6 +554,7 @@
         if (item.music) icono = '🎵';
         else if (item.quote) icono = '📜';
         else if (item.photo) icono = '📸';
+        else if (item.video) icono = '🎬';
         else if (item.coupon) icono = '🎟️';
 
         btn.innerHTML = `
@@ -510,6 +636,22 @@
         secFoto.classList.add('hidden');
       }
 
+      // Sección Vídeo (Día 15)
+      const secVideo = document.getElementById('seccionVideo');
+      if (datos.video) {
+        secVideo.classList.remove('hidden');
+        const video = document.getElementById('reproductorVideoDia');
+        const source = document.getElementById('fuenteVideoDia');
+        source.src = datos.video.src;
+        document.getElementById('pieVideo').textContent = datos.video.caption || 'Para ti mi vida <33';
+        document.getElementById('rutaVideoTexto').innerHTML = `Archivo esperado: <code>${datos.video.src}</code>`;
+        video.load();
+      } else {
+        secVideo.classList.add('hidden');
+        const video = document.getElementById('reproductorVideoDia');
+        if (video) video.pause();
+      }
+
       // Sección Música
       const secMusica = document.getElementById('seccionMusica');
       if (datos.music) {
@@ -532,6 +674,15 @@
         secFrase.classList.add('hidden');
       }
 
+      // Sección Elección Única (Día 16)
+      const secEleccion = document.getElementById('seccionEleccion');
+      if (datos.choice) {
+        secEleccion.classList.remove('hidden');
+        renderizarEleccion(datos);
+      } else {
+        secEleccion.classList.add('hidden');
+      }
+
       // Sección Vale
       const secVale = document.getElementById('seccionVale');
       if (datos.coupon) {
@@ -546,6 +697,66 @@
       const modal = document.getElementById('modalDia');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+    }
+
+    function renderizarEleccion(datos) {
+      const opcionElegida = eleccionesGuardadas[datos.day];
+      const divBotones = document.getElementById('eleccionBotones');
+      const divResA = document.getElementById('eleccionResultadoA');
+      const divResB = document.getElementById('eleccionResultadoB');
+
+      divBotones.classList.add('hidden');
+      divResA.classList.add('hidden');
+      divResB.classList.add('hidden');
+
+      if (!opcionElegida) {
+        divBotones.classList.remove('hidden');
+      } else if (opcionElegida === 'A') {
+        divResA.classList.remove('hidden');
+        const img = document.getElementById('imagenEleccion');
+        const placeholder = document.getElementById('placeholderFotoEleccion');
+        document.getElementById('pieFotoEleccion').textContent = datos.choice.photoCaption || 'Para ti mi vida <33';
+
+        img.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+        img.onload = () => {
+          img.classList.remove('hidden');
+          placeholder.classList.add('hidden');
+        };
+        img.onerror = () => {
+          img.classList.add('hidden');
+          placeholder.classList.remove('hidden');
+        };
+        img.src = datos.choice.photoSrc;
+      } else if (opcionElegida === 'B') {
+        divResB.classList.remove('hidden');
+        const audio = document.getElementById('reproductorAudioEleccion');
+        const source = document.getElementById('fuenteAudioEleccion');
+        source.src = datos.choice.audioSrc;
+        audio.load();
+      }
+    }
+
+    function seleccionarOpcionDia(numeroDia, opcion) {
+      if (eleccionesGuardadas[numeroDia]) return; // Ya eligió antes, bloqueado permanentemente
+      eleccionesGuardadas[numeroDia] = opcion;
+      localStorage.setItem(KEY_ELECCIONES, JSON.stringify(eleccionesGuardadas));
+      const datos = DIAS.find(d => d.day === numeroDia);
+      if (datos) renderizarEleccion(datos);
+    }
+
+    function previsualizarFotoEleccion(evento) {
+      const archivo = evento.target.files[0];
+      if (!archivo) return;
+      const lector = new FileReader();
+      lector.onload = (e) => {
+        const img = document.getElementById('imagenEleccion');
+        const placeholder = document.getElementById('placeholderFotoEleccion');
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      };
+      lector.readAsDataURL(archivo);
     }
 
     function previsualizarFotoLocal(evento) {
@@ -584,6 +795,10 @@
     }
 
     function cerrarModalDia() {
+      const video = document.getElementById('reproductorVideoDia');
+      if (video) video.pause();
+      const audio = document.getElementById('reproductorAudioEleccion');
+      if (audio) audio.pause();
       const modal = document.getElementById('modalDia');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
