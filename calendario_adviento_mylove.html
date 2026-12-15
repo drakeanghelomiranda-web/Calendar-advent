@@ -232,11 +232,12 @@
             <div class="bg-[#0d1512] border border-[#facc15]/60 rounded-xl p-4 space-y-2">
               <p class="text-sm font-bold text-[#facc15]">🎙️ Mensaje de voz para ti, My love</p>
               <audio id="reproductorAudioEleccion" controls class="w-full mt-2">
-                <source id="fuenteAudioEleccion" src="" type="audio/mpeg" />
+                <source id="fuenteAudioEleccion" src="" type="audio/mp4" />
+                <source id="fuenteAudioEleccionAlt" src="" type="audio/x-m4a" />
                 Tu navegador no soporta audio.
               </audio>
               <p class="text-[11px] text-gray-400">
-                Archivo esperado: <code>multimedia/audio-dia-16.mp3</code>
+                Archivo esperado: <code>multimedia/audio-dia-16.m4a</code>
               </p>
             </div>
           </div>
@@ -444,7 +445,7 @@
         choice: {
           photoSrc: 'multimedia/foto-dia-16.jpg',
           photoCaption: 'Elegiste la foto sorpresa, mi vida <33',
-          audioSrc: 'multimedia/audio-dia-16.mp3'
+          audioSrc: 'multimedia/audio-dia-16.m4a'
         },
         paragraphs: [
           'Hoy tengo dos sorpresas guardadas para ti, My love, pero solo puedes quedarte con una <3 Una es una foto y la otra es un audio mío. Piénsalo bien porque una vez elijas, la otra quedará cerrada para siempre <33'
@@ -735,7 +736,9 @@
         divResB.classList.remove('hidden');
         const audio = document.getElementById('reproductorAudioEleccion');
         const source = document.getElementById('fuenteAudioEleccion');
+        const sourceAlt = document.getElementById('fuenteAudioEleccionAlt');
         source.src = datos.choice.audioSrc;
+        if (sourceAlt) sourceAlt.src = datos.choice.audioSrc;
         audio.load();
       }
     }
